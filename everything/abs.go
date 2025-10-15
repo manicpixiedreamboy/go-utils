@@ -8,7 +8,7 @@ type Number interface {
 
 func Abs[N Number](num N) N {
 	if num < 0 {
-		return num
+		return -num
 	} else {
 		return num
 	}

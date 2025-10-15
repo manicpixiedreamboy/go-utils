@@ -2,8 +2,9 @@ package rand__test
 
 import (
 	"fmt"
-	"github.com/foxclore/go-utils/crand"
 	"testing"
+
+	"github.com/manicpixiedreamboy/go-utils/crand"
 )
 
 func TestRandomSimple(t *testing.T) {

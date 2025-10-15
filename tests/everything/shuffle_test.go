@@ -1,8 +1,9 @@
 package everything
 
 import (
-	"github.com/foxclore/go-utils/everything"
 	"testing"
+
+	"github.com/manicpixiedreamboy/go-utils/everything"
 )
 
 func TestShuffle(t *testing.T) {

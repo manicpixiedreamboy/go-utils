@@ -2,8 +2,9 @@ package hash__test
 
 import (
 	"fmt"
-	"github.com/foxclore/go-utils/hash"
 	"testing"
+
+	"github.com/manicpixiedreamboy/go-utils/hash"
 )
 
 func TestHashSimple(t *testing.T) {

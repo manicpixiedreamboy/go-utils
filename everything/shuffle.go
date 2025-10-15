@@ -1,7 +1,7 @@
 package everything
 
 import (
-	"github.com/foxclore/go-utils/crand"
+	"github.com/manicpixiedreamboy/go-utils/crand"
 )
 
 // simple linear shuffle

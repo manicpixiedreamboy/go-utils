@@ -1,12 +1,13 @@
 package crand
 
 import (
-	urand "github.com/foxclore/go-utils/rand"
+	"crypto/rand"
 	"math"
 	"math/big"
 	mrand "math/rand"
+
+	urand "github.com/manicpixiedreamboy/go-utils/rand"
 )
-import "crypto/rand"
 
 func RandomWithLength(length int) int64 {
 	min := int64(math.Pow10(length - 1))

@@ -1,8 +1,9 @@
 package nslice
 
 import (
-	"github.com/foxclore/go-utils/everything"
 	"sync"
+
+	"github.com/manicpixiedreamboy/go-utils/everything"
 )
 
 // This package implements a nice-slice, with some nice built-in methods

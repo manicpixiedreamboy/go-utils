@@ -6,11 +6,12 @@ package mongodb
 
 import (
 	"context"
-	"go.mongodb.org/mongo-driver/mongo"
-	"go.mongodb.org/mongo-driver/mongo/options"
 	"log"
 	"sync"
 	"time"
+
+	"go.mongodb.org/mongo-driver/mongo"
+	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
 // DBClient has Mutex to provide access for multiple goroutines
@@ -20,14 +21,16 @@ type DBClient struct {
 }
 
 // NewClient returns new client, connected to database
-func NewClient(uri string) *DBClient {
-	client, err := mongo.NewClient(options.Client().ApplyURI(uri))
-	if err != nil {
-		log.Panicln(err)
-	}
+func NewClient(uri string) (*DBClient, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
-	err = client.Connect(ctx)
+	client, err := mongo.Connect(ctx, options.Client().ApplyURI(uri))
+	if err != nil {
+		return nil, err
+	}
+	ctx, cancel = context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	err = client.Ping(ctx, nil)
 	if err != nil {
 		log.Panicln(err)
 	}
@@ -36,7 +39,7 @@ func NewClient(uri string) *DBClient {
 		Client: client,
 	}
 
-	return &dbc
+	return &dbc, nil
 }
 
 // InsertData just inserts one value
